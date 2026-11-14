@@ -25,7 +25,7 @@ Each root-level page HTML file targets that view after sign-in. The navigation s
 
 1. Download or copy the `outputs` folder to your computer.
 2. Open `index.html` in a current desktop or mobile browser.
-3. Select **Create an account** and register a demo Admin or Treasurer profile. Sign in with that username and password, selecting the matching role.
+3. Select **Create an account** and register a demo Admin or Treasurer profile. Sign in with that username and password; the saved role is detected automatically.
 
 No server or package installation is required. The app stores accounts and changes in browser local storage, so reopening it in the same browser keeps your test data. Use the reset steps below for a clean run.
 
@@ -39,14 +39,16 @@ No server or package installation is required. The app stores accounts and chang
 
 ## Included workflows
 
-- Role selection and role-specific navigation.
-- Account registration with a two-column personal details form, sample address selectors, age calculation, and Admin/Treasurer role selection.
+- Role selection at account registration, automatic role detection at login, and role-specific navigation.
+- Account registration with a two-column personal details form, sample address selectors, age calculation, and Admin/Treasurer role selection. Deleting an account frees its email for registration again.
 - Sign-up validates email after you leave the field and strips non-digits from contact numbers.
-- Misamis Oriental barangay choices for Villanueva, Jasaan, and Tagoloan; other municipality barangay options remain placeholders.
+- Nearby province choices include the five Northern Mindanao provinces and Agusan del Norte. Complete barangay choices are provided for Villanueva, Jasaan, Tagoloan, and Malitbog; other municipalities use sample barangay entries.
 - Dashboard metrics, fee status overview, and recent transactions.
-- Student list, search, and fee-status filter; Treasurer can add, edit, and delete demo records.
+- Student IDs use a 10-digit numeric format (example: `2026000000`).
+- Student course options are limited to BSIT, BSEMT, and BSTCM.
+- Admin can add students; Treasurer can see the same saved records, edit or delete them, and submit change requests. Open tabs in the same browser sync student updates automatically.
 - Treasurer can submit student change requests for Admin review.
-- Payment recording with date, type, method, amount, and notes.
+- Payment recording with Student ID search, date, type, method, amount, and notes.
 - Generated payment receipts with a print action.
 - Transaction search, history, and CSV export.
 - Edit request approval and rejection.
