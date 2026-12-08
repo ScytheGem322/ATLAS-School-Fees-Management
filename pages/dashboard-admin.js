@@ -1,2 +1,4 @@
 // Admin dashboard entry point.
-function dashboardAdmin(){return dashboardFor("Admin")}
+function dashboardAdmin() {
+  return dashboardFor("Admin");
+}

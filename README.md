@@ -31,11 +31,12 @@ No server or package installation is required. The app stores accounts and chang
 
 ## Suggested end-to-end test
 
-1. Register a **Treasurer** account and sign in with that role.
-2. Open **Students** and add a student.
-3. Open **Payment Management** and record a payment for that student.
-4. Open **Transaction History** or **Receipts** to see the payment and print its receipt.
-5. From **Students**, submit a change request. Log out, register an **Admin** account, and approve or reject the request under **Edit Requests**.
+1. Register an **Admin** account and sign in.
+2. Open **Students → Add student** and enter the student. The Miscellaneous, Org, and Department fee categories start with ₱150 limits; Admin can change them under **Reports → Fee setup**.
+3. Open another tab in the same browser and sign in as a **Treasurer** account.
+4. Use **Payment Management** to search by Student ID and record a Cash or GCash payment for its fee type.
+5. Review payment history, fee balances, and the receipt under **Transaction History** or **Receipts**.
+6. From the Treasurer's **Students** page, edit a student or request deletion. Sign in as Admin and review the request; the change is applied only after approval. The Treasurer receives the decision under **Notifications**.
 
 ## Included workflows
 
@@ -43,16 +44,18 @@ No server or package installation is required. The app stores accounts and chang
 - Account registration with a two-column personal details form, sample address selectors, age calculation, and Admin/Treasurer role selection. Deleting an account frees its email for registration again.
 - Sign-up validates email after you leave the field and strips non-digits from contact numbers.
 - Nearby province choices include the five Northern Mindanao provinces and Agusan del Norte. Complete barangay choices are provided for Villanueva, Jasaan, Tagoloan, and Malitbog; other municipalities use sample barangay entries.
-- Dashboard metrics, fee status overview, and recent transactions.
+- Role-specific dashboards: Admin sees collections, assigned-fee balances, collection rate, weekly/monthly totals, and recent payments; Treasurer sees Cash, GCash, and total payment summaries.
 - Student IDs use a 10-digit numeric format (example: `2026000000`).
-- Student course options are limited to BSIT, BSEMT, and BSTCM.
-- Admin can add students; Treasurer can see the same saved records, edit or delete them, and submit change requests. Open tabs in the same browser sync student updates automatically.
-- Treasurer can submit student change requests for Admin review.
-- Payment recording with Student ID search, date, type, method, amount, and notes.
+- Student course options are limited to BSIT.
+- Admin can add students one at a time or import a CSV, and can delete student records. CSV imports validate 10-digit IDs, course, year, and duplicate IDs. Treasurers see shared saved records, submit student edits and deletion requests, and cannot apply those changes until Admin approval. Open tabs in the same browser sync saved data.
+- Admin manages fee limits and can add or remove fee categories under Reports. The three default categories start at ₱150 per term. Students are tracked across eight periods: Midterm and Finalterm for Years 1–4. Changing a limit updates student balances; removing an added category keeps its transaction history.
+- Payment recording searches by the 10-digit Student ID and shows matching student names. Select the Year and Midterm or Finalterm, then record against that period. Selecting a fee fills its remaining balance; **All unpaid fees** applies only to categories with a balance in the selected period. Receipts and transaction history include the period.
+- Treasurers can request a new Other fee type by submitting only its custom name; Admin approval adds it to the fee choices. Selecting an approved custom type starts a separate payment request with student and payment details. Submitted custom payment amounts cannot be edited; reject and resubmit to change one.
+- Approved custom fee names become reusable payment choices. Admins can remove a custom fee type from future choices under **Reports**; its existing payment history is retained.
 - Generated payment receipts with a print action.
 - Transaction search, history, and CSV export.
-- Edit request approval and rejection.
-- Collection and fee-status reports with print and CSV export.
+- Edit request approval and rejection with a current-versus-requested comparison and in-app notification to the requesting Treasurer.
+- Collection and fee-status reports with weekly/monthly totals, balance by course, print, and CSV export.
 
 ## Demo limits
 
@@ -63,7 +66,7 @@ This is a front-end demonstration, not production software. Registration profile
 On the page, open the browser's developer console and run:
 
 ```js
-localStorage.removeItem('atlas-school-fees-demo-v2');
+localStorage.removeItem("atlas-school-fees-demo-v2");
 location.reload();
 ```
 

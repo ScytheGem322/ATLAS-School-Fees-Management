@@ -1,2 +1,4 @@
 // Treasurer dashboard entry point.
-function dashboardTreasurer(){return dashboardFor("Treasurer")}
+function dashboardTreasurer() {
+  return dashboardFor("Treasurer");
+}
